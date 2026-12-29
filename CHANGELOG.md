@@ -6,6 +6,13 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Fixed
+
+-   Logging in again after the API token has expired now prompts for a new token instead of reusing the expired one.
+-   API errors no longer show the same notification multiple times.
+
 ## [0.1.1]
 
 ### Improvements

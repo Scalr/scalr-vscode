@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { initClient } from '../api/init';
+import { initClient, registerErrorHandler } from '../api/init';
 import { getErrorMessage } from '../api/error';
 import { getAccounts } from '../api/sdk.gen';
 import { AccountListingDocument, Account, User } from '../api/types.gen';
@@ -37,6 +37,8 @@ export class ScalrAuthenticationProvider implements vscode.AuthenticationProvide
             log: true,
         });
 
+        registerErrorHandler((authorization) => this.dropRejectedSession(authorization));
+
         this.ctx.subscriptions.push(
             vscode.commands.registerCommand('scalr.login', async () => {
                 const session = (await vscode.authentication.getSession(ScalrAuthenticationProvider.id, [], {
@@ -56,6 +58,7 @@ export class ScalrAuthenticationProvider implements vscode.AuthenticationProvide
         const session = await this.getSession();
 
         if (!session) {
+            await vscode.commands.executeCommand('setContext', 'scalr.signed-in', false);
             return [];
         }
 
@@ -172,6 +175,22 @@ export class ScalrAuthenticationProvider implements vscode.AuthenticationProvide
             removed: [session],
             changed: [],
         });
+    }
+
+    /**
+     * Forgets the stored session once the API rejects its token (expired or revoked). Otherwise VS Code
+     * keeps returning it on login and the user is never prompted for a new token.
+     */
+    private async dropRejectedSession(authorization: string | null): Promise<void> {
+        try {
+            const session = await this.getSession();
+            // Ignore late responses to requests made with a token that has already been replaced
+            if (session && authorization === `Bearer ${session.accessToken}`) {
+                await this.removeSession(session.id);
+            }
+        } catch (e) {
+            this.logger.error('Error removing the rejected session', e);
+        }
     }
 
     private async storeSession(session: ScalrSession): Promise<ScalrSession> {
