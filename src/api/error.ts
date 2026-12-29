@@ -8,8 +8,6 @@ export function getErrorMessage(error: unknown, response?: Response): string {
 
     if (response?.status === 407) {
         return 'Proxy authentication required. Please update your proxy settings.';
-    } else if (response?.status === 401) {
-        vscode.commands.executeCommand('setContext', 'scalr.signed-in', false);
     }
 
     if (error instanceof DOMException && error.name === 'AbortError') {
