@@ -2,7 +2,7 @@
     "name": "scalr",
     "displayName": "Scalr",
     "description": "The Scalr VSCode Extension is a tool designed to streamline your Opentofu/Terraform workflows by integrating Scalr directly into your Visual Studio Code environment.",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "icon": "assets/scalr_full_colour.png",
     "license": "MPL-2.0",
     "publisher": "Scalr",
@@ -251,15 +251,15 @@
         "format": "prettier --write ."
     },
     "devDependencies": {
-        "@hey-api/openapi-ts": "^0.98.2",
+        "@hey-api/openapi-ts": "^0.99.0",
         "@types/mocha": "^10.0.10",
         "@types/node": "^25.9.3",
         "@types/vscode": "^1.94.0",
-        "@typescript-eslint/eslint-plugin": "^8.61.0",
-        "@typescript-eslint/parser": "^8.61.0",
-        "@vscode/test-cli": "^0.0.12",
+        "@typescript-eslint/eslint-plugin": "^8.79.0",
+        "@typescript-eslint/parser": "^8.79.0",
+        "@vscode/test-cli": "^0.0.16",
         "@vscode/test-electron": "^3.0.0",
-        "eslint": "^10.4.1",
+        "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-prettier": "^5.5.6",
         "eslint-plugin-security": "^4.0.0",
@@ -273,13 +273,20 @@
         "@types/qs": "^6.15.1",
         "date-fns": "^4.4.0",
         "process": "^0.11.10",
-        "qs": "^6.15.2",
+        "qs": "^6.17.2",
         "url": "^0.11.4"
     },
     "overrides": {
         "diff": "^9.0.0",
-        "fast-uri": "^3.1.2",
-        "serialize-javascript": "^7.0.4"
+        "fast-uri": "^3.1.9",
+        "serialize-javascript": "^7.1.3",
+        "cross-spawn": "^7.1.1",
+        "glob": "^14.0.9",
+        "minimatch": "^11.0.8",
+        "semver": "^7.8.6",
+        "@hey-api/json-schema-ref-parser": {
+            "js-yaml": "^4.3.2"
+        }
     },
     "repository": {
         "type": "git",
